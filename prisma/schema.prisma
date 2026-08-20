@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  role         String   @default("intern")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  meetingsCreated Meeting[]         @relation("MeetingCreator")
+  notifications   Notification[]
+  outboundDrafts  OutboundDraft[]
+  prepPacks       PrepPack[]
+
+  @@map("users")
+}
+
+model TrackerItem {
+  id            String    @id @default(uuid())
+  title         String
+  description   String?
+  owner         String
+  category      String
+  dueDate       DateTime? @map("due_date")
+  status        String    @default("not_started")
+  lastUpdatedAt DateTime  @default(now()) @map("last_updated_at")
+  isStale       Boolean   @default(false) @map("is_stale")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([status, owner, category])
+  @@map("tracker_items")
+}
+
+model Meeting {
+  id         String       @id @default(uuid())
+  title      String
+  date       DateTime
+  attendees  String
+  agenda     String?
+  notes      String?
+  createdBy  String       @map("created_by")
+  creator    User         @relation("MeetingCreator", fields: [createdBy], references: [id])
+  actionItems ActionItem[]
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  @@map("meetings")
+}
+
+model ActionItem {
+  id          String    @id @default(uuid())
+  meetingId   String?   @map("meeting_id")
+  meeting     Meeting?  @relation(fields: [meetingId], references: [id], onDelete: SetNull)
+  description String
+  owner       String
+  dueDate     DateTime? @map("due_date")
+  status      String    @default("not_started")
+  source      String    @default("manual")
+  confirmed   Boolean   @default(true)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("action_items")
+}
+
+model Agency {
+  id           String          @id @default(uuid())
+  name         String
+  contactName  String          @map("contact_name")
+  contactEmail String          @map("contact_email")
+  category     String
+  owner        String?
+  escalated    Boolean         @default(false)
+  updates      AgencyUpdate[]
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  @@map("agencies")
+}
+
+model AgencyUpdate {
+  id         String   @id @default(uuid())
+  agencyId   String   @map("agency_id")
+  agency     Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  weekOf     DateTime @map("week_of")
+  promised   String
+  delivered  String
+  status     String
+  notes      String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@unique([agencyId, weekOf])
+  @@map("agency_updates")
+}
+
+model ContentItem {
+  id            String    @id @default(uuid())
+  title         String
+  platform      String
+  scheduledDate DateTime  @map("scheduled_date")
+  status        String    @default("draft")
+  owner         String
+  isStale       Boolean   @default(false) @map("is_stale")
+  lastUpdatedAt DateTime  @default(now()) @map("last_updated_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@map("content_calendar")
+}
+
+model Document {
+  id             String   @id @default(uuid())
+  name           String
+  category       String
+  version        String
+  folderPath     String   @map("folder_path")
+  lastModifiedBy String   @map("last_modified_by")
+  lastModifiedAt DateTime @map("last_modified_at")
+  namingOk       Boolean  @default(true) @map("naming_ok")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("documents")
+}
+
+model SupportTicket {
+  id           String   @id @default(uuid())
+  customerName String   @map("customer_name")
+  contact      String
+  query        String
+  category     String
+  status       String   @default("open")
+  routedTo     String?  @map("routed_to")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("support_tickets")
+}
+
+model Candidate {
+  id              String    @id @default(uuid())
+  name            String
+  role            String
+  stage           String    @default("applied")
+  cvLink          String?   @map("cv_link")
+  lastContactDate DateTime? @map("last_contact_date")
+  isStale         Boolean   @default(false) @map("is_stale")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  checklists      OnboardingChecklist[]
+
+  @@map("candidates")
+}
+
+model OnboardingChecklist {
+  id          String    @id @default(uuid())
+  candidateId String    @map("candidate_id")
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  items       String
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("onboarding_checklists")
+}
+
+model AdminAsset {
+  id          String    @id @default(uuid())
+  type        String
+  name        String
+  owner       String
+  renewalDate DateTime? @map("renewal_date")
+  status      String    @default("active")
+  notes       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("admin_assets")
+}
+
+model WeeklyReport {
+  id           String   @id @default(uuid())
+  weekOf       DateTime @map("week_of")
+  closedItems  String   @map("closed_items")
+  stuckItems   String   @map("stuck_items")
+  needsDecision String  @map("needs_decision")
+  generatedAt  DateTime @default(now()) @map("generated_at")
+  status       String   @default("draft")
+  editedBody   String?  @map("edited_body")
+  markedSentAt DateTime? @map("marked_sent_at")
+
+  @@unique([weekOf])
+  @@map("weekly_reports")
+}
+
+model MonthlySummary {
+  id          String   @id @default(uuid())
+  monthOf     DateTime @map("month_of")
+  body        String
+  generatedAt DateTime @default(now()) @map("generated_at")
+  status      String   @default("draft")
+
+  @@unique([monthOf])
+  @@map("monthly_summaries")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  kind      String
+  title     String
+  body      String
+  href      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("notifications")
+}
+
+model OutboundDraft {
+  id          String    @id @default(uuid())
+  kind        String
+  subject     String
+  body        String
+  recipients  String
+  status      String    @default("pending_review")
+  createdById String?   @map("created_by_id")
+  createdBy   User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  metadata    String?
+  reviewedAt  DateTime? @map("reviewed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("outbound_drafts")
+}
+
+model CalendarEvent {
+  id          String   @id @default(uuid())
+  title       String
+  startAt     DateTime @map("start_at")
+  endAt       DateTime @map("end_at")
+  location    String?
+  source      String   @default("local")
+  externalId  String?  @map("external_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("calendar_events")
+}
+
+model InboxMessage {
+  id          String   @id @default(uuid())
+  fromAddr    String   @map("from_addr")
+  subject     String
+  snippet     String
+  labels      String   @default("[]")
+  receivedAt  DateTime @map("received_at")
+  source      String   @default("local")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("inbox_messages")
+}
+
+model PrepPack {
+  id          String   @id @default(uuid())
+  title       String
+  body        String
+  createdById String?  @map("created_by_id")
+  createdBy   User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("prep_packs")
+}
+
+model CannedResponse {
+  id        String @id @default(uuid())
+  title     String
+  body      String
+  category  String @default("onboarding")
+
+  @@map("canned_responses")
+}

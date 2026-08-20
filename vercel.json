@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/jobs/run?job=daily",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/jobs/run?job=weekly",
+      "schedule": "0 16 * * 5"
+    },
+    {
+      "path": "/api/jobs/run?job=monthly",
+      "schedule": "0 8 1 * *"
+    }
+  ]
+}
