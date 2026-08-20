@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deepesh Yadav — Data Scientist Resume</title>
+    <meta
+      name="description"
+      content="New-age resume for Deepesh Yadav: machine-learning buyer intelligence, banking churn analytics, and Streamlit product work."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07080c;
+        --ink: #f4f1ea;
+        --muted: #a8a59c;
+        --line: rgba(244, 241, 234, 0.12);
+        --accent: #c8f542;
+        --accent-2: #7ee0ff;
+        --card: rgba(255, 255, 255, 0.04);
+        --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Outfit, system-ui, sans-serif;
+        min-height: 100%;
+      }
+
+      body {
+        background-image:
+          radial-gradient(900px 420px at 10% -10%, rgba(200, 245, 66, 0.12), transparent 55%),
+          radial-gradient(700px 380px at 110% 8%, rgba(126, 224, 255, 0.14), transparent 50%),
+          linear-gradient(180deg, #0c0e14 0%, #07080c 40%);
+      }
+
+      .page {
+        width: min(980px, calc(100% - 32px));
+        margin: 32px auto 64px;
+        padding: 40px 44px 36px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), transparent 42%, var(--accent-2));
+      }
+
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 28px;
+      }
+
+      .kicker {
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: clamp(42px, 7vw, 68px);
+        font-weight: 400;
+        line-height: 0.92;
+        letter-spacing: -0.03em;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--accent-2);
+      }
+
+      .role {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 36ch;
+        font-weight: 300;
+      }
+
+      .contacts {
+        text-align: right;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+        min-width: 220px;
+      }
+
+      .contacts a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      .contacts a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .signal {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr;
+        gap: 22px;
+        padding: 22px 0 8px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+
+      .signal p {
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: #ddd9cf;
+        font-weight: 300;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+
+      .stat b {
+        display: block;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .stat span {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .chip {
+        font-size: 12.5px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(200, 245, 66, 0.06);
+        color: var(--ink);
+      }
+
+      .work {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+
+      article {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        gap: 18px;
+        padding: 16px 16px 16px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      article:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .meta strong {
+        display: block;
+        color: var(--accent);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      article h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      article p,
+      article li {
+        color: #d4d0c6;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 300;
+      }
+
+      article ul {
+        margin: 8px 0 0 18px;
+      }
+
+      article a {
+        color: var(--accent-2);
+        text-decoration: none;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .print-hint {
+        color: var(--accent);
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding: 28px 20px;
+          margin: 16px auto 40px;
+        }
+
+        .topline,
+        .signal,
+        article,
+        .footer {
+          grid-template-columns: 1fr;
+          display: grid;
+          text-align: left;
+        }
+
+        .contacts {
+          text-align: left;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 12mm;
+        }
+
+        body {
+          background: #fff;
+          color: #111;
+        }
+
+        .page {
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          background: #fff;
+        }
+
+        .page::before,
+        .print-hint {
+          display: none;
+        }
+
+        h1,
+        h1 em,
+        .kicker,
+        .role,
+        .contacts,
+        .contacts a,
+        .signal p,
+        .stat,
+        .stat b,
+        .stat span,
+        h2,
+        .chip,
+        .meta,
+        .meta strong,
+        article h3,
+        article p,
+        article li,
+        article a,
+        .footer {
+          color: #111 !important;
+          border-color: #ddd !important;
+        }
+
+        .chip,
+        .stat {
+          background: #f4f4f1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topline">
+        <div>
+          <p class="kicker">New-age resume · 2026</p>
+          <h1>Deepesh <em>Yadav</em></h1>
+          <p class="role">
+            Data scientist building buyer intelligence and churn systems — clustering, dashboards, and decision-ready research.
+          </p>
+        </div>
+        <div class="contacts">
+          <div><a href="mailto:deepesh.yadav.apr28@gmail.com">deepesh.yadav.apr28@gmail.com</a></div>
+          <div><a href="https://github.com/deepesh2804yadav">github.com/deepesh2804yadav</a></div>
+          <div><a href="https://github.com/deepesh2804yadav/BuyerSegmentation">Buyer intelligence repo</a></div>
+          <div><a href="https://deepesh0103-eyfv25shiquxssrps5v8pf.streamlit.app/">Live churn dashboard</a></div>
+        </div>
+      </header>
+
+      <section class="signal">
+        <p>
+          I turn messy customer files into segments people can actually use. Recent work spans real-estate buyer profiling
+          (K-Means + hierarchical validation) and European retail-banking churn, both shipped as tested Python pipelines
+          and Streamlit products for the Unified Mentor briefs.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>10k</b><span>bank customers profiled</span></div>
+          <div class="stat"><b>20.4%</b><span>headline churn uncovered</span></div>
+          <div class="stat"><b>4</b><span>buyer playbook segments</span></div>
+          <div class="stat"><b>2</b><span>live Streamlit products</span></div>
+        </div>
+      </section>
+
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="chip">Python</span>
+        <span class="chip">pandas / NumPy</span>
+        <span class="chip">scikit-learn</span>
+        <span class="chip">K-Means</span>
+        <span class="chip">Hierarchical clustering</span>
+        <span class="chip">EDA &amp; feature engineering</span>
+        <span class="chip">Streamlit</span>
+        <span class="chip">pytest</span>
+        <span class="chip">Research writing</span>
+        <span class="chip">Git / GitHub</span>
+      </div>
+
+      <h2>Selected work</h2>
+      <div class="work">
+        <article>
+          <div class="meta">
+            <strong>01 · ML product</strong>
+            Unified Mentor × Parcl<br />
+            2026
+          </div>
+          <div>
+            <h3>Buyer Segmentation &amp; Investment Profiling</h3>
+            <p>
+              Machine-learning buyer intelligence for a real-estate brief: clean client + listing data, engineer investment
+              profiles, cluster buyers, and serve a targeting dashboard.
+            </p>
+            <ul>
+              <li>Built a four-segment playbook (corporate, first-time, global, luxury) with K-Means, elbow/silhouette selection, and Ward hierarchical validation.</li>
+              <li>Weighted spend, company, and cross-border signals so clusters follow investment behavior rather than sparse geography dummies.</li>
+              <li>
+                Shipped Streamlit + research paper.
+                <a href="https://github.com/deepesh2804yadav/BuyerSegmentation">Repository</a>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <div class="meta">
+            <strong>02 · Analytics</strong>
+            Unified Mentor<br />
+            European banking
+          </div>
+          <div>
+            <h3>Customer Segmentation &amp; Churn Pattern Analytics</h3>
+            <p>
+              Segmentation-driven analysis of retail churn across France, Spain, and Germany — from a 10,000-customer extract
+              to a live explorer and policy-style briefing.
+            </p>
+            <ul>
+              <li>Showed that a 20.37% headline rate hides Germany at 1.59× geographic risk and 51.1% churn in ages 46–60.</li>
+              <li>Flagged that 59.5% of exits sit in high-balance accounts (~€186M at risk) and inactive members churn 1.88× active ones.</li>
+              <li>
+                Delivered validated pipeline, Streamlit filters, and executive summary.
+                <a href="https://github.com/deepesh2804yadav/deepesh0103">Repository</a>
+                ·
+                <a href="https://deepesh0103-eyfv25shiquxssrps5v8pf.streamlit.app/">Live app</a>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <h2>How I work</h2>
+      <div class="work">
+        <article>
+          <div class="meta">
+            <strong>Method</strong>
+            Evidence first
+          </div>
+          <div>
+            <p>
+              Ingest and validate IDs and ranges. Clean mixed dates and currency strings. Engineer features the business
+              actually uses. Choose models against elbow, silhouette, and a second clustering method. Ship a dashboard and a
+              paper so a non-ML stakeholder can act.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <footer class="footer">
+        <div>
+          Open to data science, ML analytics, and customer-intelligence roles.
+          <br />
+          Add phone / city in this file when you send it out.
+        </div>
+        <div class="print-hint">Print → Save as PDF for a one-page export.</div>
+      </footer>
+    </main>
+  </body>
+</html>
